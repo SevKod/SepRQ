@@ -715,7 +715,7 @@ footer .sp{margin-left:auto}
       <div class="code-card">
         <div class="code-top" role="tablist" aria-label="Quickstart examples">
           <button class="tab" role="tab" aria-selected="true" data-tab="features">Extract features</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="task">Run a task <span class="badge">Soon</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="task">Run a task</button>
           <button class="copy" data-copy-from="qs-code" aria-label="Copy code">Copy</button>
         </div>
         <pre class="code" id="qs-code"></pre>
@@ -765,7 +765,7 @@ footer .sp{margin-left:auto}
         <table class="models">
           <thead><tr><th>Name</th><th class="num">Layers</th><th class="num">Dim</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr class="ours"><td><code>SepRQ</code> ⭐</td><td class="num">12</td><td class="num">576</td><td>Ours. <code>streams=2</code></td></tr>
+            <tr class="ours"><td><code>SepRQ</code> ⭐</td><td class="num">12</td><td class="num">576</td><td>Ours. <code>streams=2</code> (default) or <code>streams=3</code></td></tr>
             <tr><td><code>BestRQ_50Hz</code></td><td class="num">12</td><td class="num">576</td><td>BEST-RQ trained at 50 Hz, released with SepRQ</td></tr>
             <tr><td><code>HuBERT_BASE</code></td><td class="num">12</td><td class="num">768</td><td>Baseline</td></tr>
             <tr><td><code>WavLM_BASE</code></td><td class="num">12</td><td class="num">768</td><td>Baseline</td></tr>
@@ -1227,11 +1227,11 @@ const qsDownsHTML = () => [...new Set(QS_DOWNS.map(d => d.group))].map(g =>
 const pickUp = (ups) => `<div class="qs-pick"><div class="qs-pick-lab">Select the upstream</div><div class="qs-ups">${qsUpsHTML(ups)}</div></div>`;
 
 function sideFeatures() {
-  return `${pickUp(QS_UPS.filter(u => u.id !== "seprq_k3"))}
+  return `${pickUp()}
     <ul>
       <li>Accepts a <b>waveform tensor</b>: <code>[num_samples]</code>, <code>[batch, num_samples]</code> or <code>[batch, channel, num_samples]</code>, or a <code>file_path</code>. Audio is downmixed to mono and resampled to 16 kHz.</li>
       <li>Returns the <b>per-layer features</b> (12 Conformer layers for SepRQ), usable frozen ❄️ or fine-tuned 🔥.</li>
-      <li>The released SepRQ encoder is the 2-speaker model (<code>streams=2</code>).</li>
+      <li>SepRQ comes in 2- and 3-speaker variants: pick one with <code>streams</code> (default <code>2</code>).</li>
     </ul>`;
 }
 function sideTask() {
@@ -1243,7 +1243,6 @@ function sideTask() {
     </ul>`;
 }
 function renderQS() {
-  if (state.qsTab === "features" && state.qsUp === "seprq_k3") state.qsUp = "seprq_k2";
   if (state.qsTab === "task") syncQsDown();
   document.querySelectorAll('.qs-grid .tab').forEach(t => t.setAttribute("aria-selected", t.dataset.tab === state.qsTab));
   $("#qs-code").innerHTML = hl(state.qsTab === "features" ? snipFeatures(qsUp()) : snipTask(qsUp(), qsDown()));
@@ -1509,9 +1508,8 @@ function renderDemo() {
   const speakers = task.api.startsWith("separation") ? Math.max(task.streams || 1, 1) : 1;
   const fileNote = `\n\n# ${outputNote(task.api, speakers)}`;
   const code = `from seprq import SepRQPipeline\n\n${pipeCtor(task.api, ctor)}\n\n${setup}\n\nout = pipe(${callArgs.join(", ")})${shape ? `\n# ${shape}` : ""}${fileNote}${dihard}`;
-  const soon = String(up.id).startsWith("seprq") ? ` <span class="badge">Soon</span>` : "";
   $("#repro").innerHTML = `<div class="code-card repro">
-      <div class="code-top"><button class="tab" aria-selected="true" tabindex="-1">Reproduce this output${soon}</button>
+      <div class="code-top"><button class="tab" aria-selected="true" tabindex="-1">Reproduce this output</button>
       <button class="copy" data-copy-from="repro-code" aria-label="Copy code">Copy</button></div>
       <pre class="code" id="repro-code">${hl(code)}</pre>
       ${task.id === "dh3" ? `<p class="dh3-note">${DIHARD_LINES.join("<br>")}</p>` : ""}</div>`;

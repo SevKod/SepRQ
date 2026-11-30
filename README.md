@@ -82,7 +82,13 @@ The class accepts a **file path** (any format/rate; decoded, converted to mono, 
 or a **waveform tensor** `[num_samples]`, `[batch, num_samples]` or
 `[batch, channel, num_samples]`.
 
-The released SepRQ encoder is the 2-speaker model (`streams=2`).
+SepRQ ships in variants trained to separate a different number of speakers;
+select one with `streams` (default `2`):
+
+```python
+encoder = SepRQEncoder("SepRQ", streams=3)
+# 3-speaker variant
+```
 
 ### Available models
 
@@ -103,8 +109,8 @@ Run a task in three steps:
 2. **Choose a downstream task** from the [overview above](#quick-navigation).
 3. **Run the pipeline** with the corresponding example below (or **your own audio**).
 
-Public downstream heads are currently available for `HuBERT_BASE`,
-`WavLM_BASE`, and `WavLM_BASE_PLUS`; SepRQ heads are coming soon.
+Downstream heads are published for `SepRQ` (`streams=2`, and `streams=3` on DIHARD 3
+and WSJ0-mix), `HuBERT_BASE`, `WavLM_BASE`, and `WavLM_BASE_PLUS`.
 
 **Note:** Extraction tasks require a speaker enrollment utterance.
 

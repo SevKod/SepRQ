@@ -308,15 +308,6 @@ class SepRQPipeline(nn.Module):
         self.upstream_name = upstream
         self.repo_id = repo_id or REPO_ID
         self.encoder = SepRQEncoder(upstream, streams=streams, repo_id=self.repo_id, device=device)
-        # The published SepRQ/2_streams encoder is the SUPERB one. These heads
-        # were trained on a different 2-stream checkpoint of the same architecture.
-        if task in _SEPRQ3_TASKS and upstream == "SepRQ" and streams == 2:
-            from huggingface_hub import hf_hub_download
-
-            self.encoder._load_seprq_checkpoint(
-                hf_hub_download(self.repo_id, "superb/diarization-dihard3/SepRQ/encoder.ckpt"),
-                hf_hub_download(self.repo_id, "superb/diarization-dihard3/SepRQ/normalize.ckpt"),
-            )
         self.encoder.requires_grad_(False).eval()
 
         from huggingface_hub import hf_hub_download
