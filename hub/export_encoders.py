@@ -19,7 +19,7 @@ VARIANTS = {
     "seprq-3spk": ("SepRQ", 3, "global"),
     "bestrq-50hz": ("BestRQ_50Hz", 2, "sentence"),
 }
-YAML = Path(__file__).resolve().parents[1] / "seprq_inference.yaml"
+YAML = Path(__file__).resolve().parents[1] / "src" / "seprq" / "seprq_inference.yaml"
 
 
 def export(name, output, downloads):

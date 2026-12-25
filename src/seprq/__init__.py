@@ -1,7 +1,7 @@
 """seprq -- SSL speech feature extractors for cocktail-party / multi-talker speech.
 
-SepRQ and BEST-RQ (50 Hz) weights are pulled from the Hugging Face Hub
-(SevKod/SepRQ). Generic baselines (HuBERT, WavLM) are pulled from the torchaudio
+SepRQ and BEST-RQ (50 Hz) weights are pulled from their dedicated Hugging Face
+repositories. Generic baselines (HuBERT, WavLM) are pulled from the torchaudio
 pipelines (torch hub) -- nothing extra to host.
 
     from seprq import SepRQEncoder
@@ -18,9 +18,15 @@ from huggingface_hub import hf_hub_download
 SAMPLE_RATE = 16000
 
 __all__ = ["SepRQEncoder", "SepRQPipeline", "MODELS", "TORCHAUDIO_BUNDLES", "REPO_ID"]
-__version__ = "0.4.9"
+__version__ = "0.4.10"
 
 REPO_ID = "SevKod/SepRQ"
+DOWNSTREAM_REPO_ID = "SepRQ/seprq-downstream"
+ENCODER_REPO_IDS = {
+    2: "SepRQ/seprq-2spk",
+    3: "SepRQ/seprq-3spk",
+    "BestRQ_50Hz": "SepRQ/bestrq-50hz",
+}
 
 # SepRQ / BEST-RQ models hosted on the Hub. 576-dim @ 50 Hz.
 #   name -> (subfolder in the repo, normalization). The normalization is either a
@@ -45,7 +51,7 @@ TORCHAUDIO_BUNDLES = {
 
 
 class SepRQEncoder(torch.nn.Module):
-    def __init__(self, model="SepRQ", streams=2, repo_id=REPO_ID, device=None):
+    def __init__(self, model="SepRQ", streams=2, repo_id=None, device=None):
         super().__init__()
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model_name = model
@@ -75,36 +81,35 @@ class SepRQEncoder(torch.nn.Module):
             subdir, norm_spec = SEPRQ_STREAMS[streams], "normalize.ckpt"
         else:
             subdir, norm_spec = MODELS[model]  # BestRQ_50Hz (streams is ignored)
-        # Download ONLY the files needed for this model.
+
+        self.norm_mode = "sentence" if norm_spec == "sentence" else "global"
+        if repo_id is None:
+            from safetensors.torch import load_file
+
+            model_repo = ENCODER_REPO_IDS[streams if model == "SepRQ" else model]
+            self._build_seprq(Path(__file__).with_name("seprq_inference.yaml"))
+            if self.norm_mode == "global":
+                self.register_buffer("running_mean", torch.zeros(80))
+                self.register_buffer("running_std", torch.ones(80))
+            self.load_state_dict(load_file(hf_hub_download(model_repo, "model.safetensors")))
+            return
+
+        # Explicit repo_id keeps the original checkpoint layout for custom and local repos.
         def artifact(filename):
             root = Path(repo_id)
             if root.is_dir():
                 return root / filename
             return hf_hub_download(repo_id, filename)
 
-        yaml_path = artifact("seprq_inference.yaml")
+        self._build_seprq(artifact("seprq_inference.yaml"))
         model_ckpt = artifact(f"{subdir}/model.ckpt")
-
-        with open(yaml_path) as f:
-            hp = load_hyperpyyaml(f)
-
-        self.melspec = hp["compute_features"]
-        self.cnn = hp["CNN"]
-        self.wrapper = hp["wrapper"]                        # 12-layer Conformer
-
         # model.ckpt is the state_dict of ModuleList([CNN, wrapper]) -> 0.*/1.*
         torch.nn.ModuleList([self.cnn, self.wrapper]).load_state_dict(
             torch.load(model_ckpt, map_location="cpu")
         )
 
         # Normalization: either global running stats (from a ckpt) or sentence-level.
-        if norm_spec == "sentence":
-            from speechbrain.processing.features import InputNormalization
-
-            self.norm_mode = "sentence"
-            self.normalizer = InputNormalization(norm_type="sentence")
-        else:
-            self.norm_mode = "global"
+        if self.norm_mode == "global":
             norm = torch.load(
                 artifact(f"{subdir}/{norm_spec}"), map_location="cpu"
             )
@@ -113,6 +118,17 @@ class SepRQEncoder(torch.nn.Module):
             self.register_buffer(
                 "running_std", torch.sqrt(norm["running_var"].float() + 1e-5)
             )
+
+    def _build_seprq(self, yaml_path):
+        with open(yaml_path) as f:
+            hp = load_hyperpyyaml(f)
+        self.melspec = hp["compute_features"]
+        self.cnn = hp["CNN"]
+        self.wrapper = hp["wrapper"]
+        if self.norm_mode == "sentence":
+            from speechbrain.processing.features import InputNormalization
+
+            self.normalizer = InputNormalization(norm_type="sentence")
 
     def _load_seprq_checkpoint(self, model_path, norm_path):
         """Replace the SepRQ weights. The architecture stays the one from the Hub yaml."""

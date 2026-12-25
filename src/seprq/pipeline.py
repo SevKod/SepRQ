@@ -287,7 +287,7 @@ class SepRQPipeline(nn.Module):
         downstream_repo_id=None,
     ):
         super().__init__()
-        from seprq import REPO_ID, SepRQEncoder
+        from seprq import DOWNSTREAM_REPO_ID, SepRQEncoder
 
         if task == "separation-2spk":
             task = "separation"
@@ -309,19 +309,18 @@ class SepRQPipeline(nn.Module):
 
         self.task = task
         self.upstream_name = upstream
-        self.repo_id = repo_id or REPO_ID
-        self.encoder = SepRQEncoder(upstream, streams=streams, repo_id=self.repo_id, device=device)
+        self.repo_id = downstream_repo_id or repo_id or DOWNSTREAM_REPO_ID
+        self.encoder = SepRQEncoder(upstream, streams=streams, repo_id=repo_id, device=device)
         self.encoder.requires_grad_(False).eval()
 
         from huggingface_hub import hf_hub_download
 
         head_path = _head_path(task, upstream, streams)
-        downstream = downstream_repo_id or self.repo_id
-        local_dir = Path(downstream)
+        local_dir = Path(self.repo_id)
         if local_dir.is_dir():
             path = local_dir / head_path
         else:
-            path = hf_hub_download(downstream, head_path)
+            path = hf_hub_download(self.repo_id, head_path)
         blob = torch.load(path, map_location="cpu", weights_only=False)
         self.n_states = int(blob["featurizer"].numel())
         self.register_buffer("layer_weights", blob["featurizer"].float())
