@@ -472,3 +472,7 @@ If SepRQ helps your research, please cite the paper: [arXiv:2610.04690](https://
   url           = {https://arxiv.org/abs/2610.04690}
 }
 ```
+
+## Acknowledgments
+
+This work was granted access to the HPC resources of IDRIS under the allocations AD011014044R2, 2024-AD011015163 and AD011016519 made by GENCI, and supported by the Agence de l'Innovation Défense under the grant number 2022 65 0079. It also benefited from the support of the French National Research Agency through the ANR-20-CE23-0012-01 (MIM) grant.
