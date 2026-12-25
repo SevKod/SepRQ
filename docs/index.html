@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SepRQ</title>
-<meta name="description" content="SepRQ: self-supervised speech mixture representation learning via mask-free, multi-scale source separation. pip install seprq.">
+<meta name="description" content="SepRQ: self-supervised speech mixture representation learning via mask-free, multi-scale source separation.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F07A1A'/%3E%3Cpath d='M6 16h3l2-6 3 12 3-9 2 5 2-2h5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
 /* logos: local copy in assets/logos first, then the official remote file */
@@ -45,7 +45,7 @@ function logoFallback(img) {
   --spk3:#3E9A6A;
   --cmp:#6B5BB5;
   --cmp-soft:#ECE8F8;
-  --radius:16px;
+  --radius:0px;
   --shadow:0 1px 2px rgba(80,40,10,.05),0 8px 24px -12px rgba(120,60,10,.18);
   --maxw:1120px;
 }
@@ -134,9 +134,9 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,mo
 .stat .v{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink)}
 .stat .v small{font-size:16px;font-weight:700;color:var(--accent-ink);margin-left:3px}
 .stat .v small.mk{color:var(--ink);margin-left:7px;font-size:inherit;font-weight:800;letter-spacing:-.03em}
-.stat:has(.sota){padding-top:36px}
-.stat .sota{position:absolute;top:10px;left:12px;font:700 10px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);padding:2px 7px;border-radius:6px;line-height:1.4}
 .stat .l{font-size:13px;color:var(--ink-2);line-height:1.4;margin-top:2px}
+.benchmark-stat{container-type:inline-size}
+.benchmark-stat .l{font-size:min(13px,6.1cqi);white-space:nowrap}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat .v{font-size:25px}}
 
 /* ---------- sections ---------- */
@@ -144,6 +144,9 @@ section.block{padding:72px 0 8px}
 .sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;max-width:760px}
 .kicker{font:700 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .sec-head h2{font-size:clamp(30px,4.4vw,42px);font-weight:800}
+#quickstart .sec-head,#results .sec-head{max-width:none;container-type:inline-size}
+#quickstart .sec-head h2{font-size:min(42px,4cqi);white-space:nowrap}
+#results .sec-head h2{font-size:min(36px,3.3cqi);white-space:nowrap}
 .sec-head p{margin:0;color:var(--ink-2);font-size:17px}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -162,8 +165,11 @@ pre.code{margin:0;padding:22px 24px 24px;overflow:auto;color:var(--code-ink);fon
 .t-c{color:#9C8470;font-style:italic}.t-s{color:#FFC48A}.t-k{color:#FF8E4D;font-weight:500}.t-n{color:#F7D774}.t-f{color:#9BD3FF}.t-w{color:#FF5C5C;font-style:italic;font-weight:650}
 .dh3-note{margin:12px 0 0;color:#D1242F;font-size:13.5px;font-weight:650;line-height:1.45}
 .code-card .dh3-note{margin:0;padding:0 20px 16px;color:#FF5C5C;font-size:13px}
-.qs-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:stretch}
-@media (max-width:900px){.qs-grid{grid-template-columns:minmax(0,1fr)}}
+.qs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.qs-upstream .qs-pick{margin:0}
+.qs-upstream .qs-ups{align-items:center}
+.qs-package{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.qs-package p{margin:0;color:var(--ink-2)}
 .qs-side{padding:22px}
 .qs-side h3{font-size:19px;margin-bottom:10px}
 .qs-side ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
@@ -507,9 +513,11 @@ thead th{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--bg);
 .tables th,.tables td,.tables-2 th,.tables-2 td{text-align:center}
 .tables th:first-child,.tables td:first-child,.tables-2 th:first-child,.tables-2 td:first-child{text-align:left}
 thead tr.grp th{font:800 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-bottom:0;padding-bottom:2px;text-align:center}
+.models .model-group th{text-align:left;background:var(--bg-2);color:var(--ink);font-weight:750}
 tbody tr.sub td{font:700 12.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-softer);padding-top:8px;padding-bottom:8px}
 tbody tr.ours td{background:#FFF4E8;font-weight:600}
 tbody tr.ours td:first-child{font-weight:800;box-shadow:inset 3px 0 0 var(--accent)}
+.models tbody tr.ours td:first-child{box-shadow:none}
 tbody tr:last-child td{border-bottom:0}
 td.best{color:var(--accent-ink);font-weight:800}
 tbody tr.muted td{color:var(--ink-3)}
@@ -594,6 +602,7 @@ footer .sp{margin-left:auto}
 .sc-cell .aslot{margin-top:0}
 .sc-cell .txt{font-size:13px;padding:10px 12px;line-height:1.45}
 .sc-ref{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--bg-2);border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--ink)}
+.install-bar,.blk,.sc-node,.sc-detail,.sc-cell,.sc-ref{border-radius:var(--radius)}
 .sc-ref .rl{font:700 10px "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin-right:6px}
 </style>
 </head>
@@ -607,10 +616,10 @@ footer .sp{margin-left:auto}
     </a>
     <div class="nav-links">
       <a href="#quickstart">Quickstart</a>
-      <a href="#demo">Demo</a>
       <a href="#models">Models</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
+      <a href="#demo">Demo</a>
       <a href="#cite">Cite</a>
       <a class="gh" href="https://github.com/SevKod/SepRQ" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -636,17 +645,6 @@ footer .sp{margin-left:auto}
     </div>
     <h1><span>SepRQ</span></h1>
     <p class="tagline">Self-supervised speech mixture representation learning via <strong>mask-free, multi-scale source separation</strong>. One frozen encoder for diarization, separation, enhancement and target-speaker tasks.</p>
-
-    <div class="install" id="install">
-      <div class="install-bar">
-        <code><span class="prompt">$</span>pip install <span class="pkg">seprq</span></code>
-        <button class="copy" data-copy="pip install seprq" aria-label="Copy install command">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          <span>Copy</span>
-        </button>
-      </div>
-      <div class="install-note">Requires PyTorch and <code>speechbrain ≥ 1.0.3</code></div>
-    </div>
 
     <div class="links">
       <a class="btn" href="https://arxiv.org/abs/2610.04690" target="_blank" rel="noopener">
@@ -676,12 +674,65 @@ footer .sp{margin-left:auto}
     <span class="kicker stats-kicker">On SUPERB</span>
     <div class="stats">
       <div class="stat"><div class="v">85.68<small>M</small></div><div class="l">inference parameters, 50 Hz frame rate</div></div>
-      <div class="stat"><span class="sota">SOTA</span><div class="v">12.10<small>dB</small> <small class="mk">SI-SDRi</small></div><div class="l">Speech Separation (Libri2Mix)</div></div>
-      <div class="stat"><span class="sota">SOTA</span><div class="v">2.08<small>%</small> <small class="mk">DER</small></div><div class="l">Speaker Diarization (Libri2Mix)</div></div>
-      <div class="stat"><span class="sota">SOTA</span><div class="v">16.78<small>%</small> <small class="mk">WER</small></div><div class="l">Target-speaker ASR (Libri2Mix)</div></div>
+      <div class="stat benchmark-stat"><div class="v">12.10<small>dB</small> <small class="mk">SI-SDRi</small></div><div class="l">Speech Separation (Libri2Mix)</div></div>
+      <div class="stat benchmark-stat"><div class="v">2.08<small>%</small> <small class="mk">DER</small></div><div class="l">Speaker Diarization (Libri2Mix)</div></div>
+      <div class="stat benchmark-stat"><div class="v">16.78<small>%</small> <small class="mk">WER</small></div><div class="l">Target-speaker ASR (Libri2Mix)</div></div>
     </div>
   </div>
 </header>
+
+<!-- ================= QUICKSTART ================= -->
+<section class="block" id="quickstart">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Quickstart</span>
+      <h2>Extracting cocktail-party based SSL features</h2>
+      <p>Extract the 12 Conformer layer representations of any mixture, or run a downstream task.</p>
+    </div>
+    <div class="qs-grid">
+      <div class="card qs-side qs-upstream" id="qs-upstream"></div>
+      <div class="code-card">
+        <div class="code-top" role="tablist" aria-label="Quickstart examples">
+          <button class="tab" role="tab" aria-selected="true" data-tab="features">Extract features</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="task">Run a task</button>
+          <button class="copy" data-copy-from="qs-code" aria-label="Copy code">Copy</button>
+        </div>
+        <pre class="code" id="qs-code"></pre>
+      </div>
+      <div id="qs-extra"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODELS ================= -->
+<section class="block" id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Checkpoints</span>
+      <h2>Available models</h2>
+      <p>Load these encoders with Transformers using their Hugging Face model IDs.</p>
+    </div>
+    <div class="card tcard" style="padding-top:8px">
+      <div class="tscroll">
+        <table class="models">
+          <thead><tr><th>Name</th><th>Model ID</th><th>Pretraining dataset</th><th class="num">Layers</th><th class="num">Dim</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr class="model-group"><th colspan="6" scope="rowgroup">Our models</th></tr>
+            <tr class="ours"><td>⭐ <code>SepRQ</code> ⭐</td><td><a href="https://huggingface.co/SepRQ/seprq-2spk"><code>SepRQ/seprq-2spk</code></a><br><a href="https://huggingface.co/SepRQ/seprq-3spk"><code>SepRQ/seprq-3spk</code></a></td><td>LibriSpeech (960 h)</td><td class="num">12</td><td class="num">576</td><td>SepRQ (50 Hz), 2 or 3 speakers</td></tr>
+            <tr><td>BestRQ (50 Hz)</td><td><a href="https://huggingface.co/SepRQ/bestrq-50hz"><code>SepRQ/bestrq-50hz</code></a></td><td>LibriSpeech (960 h)</td><td class="num">12</td><td class="num">576</td><td>BEST-RQ trained at 50 Hz</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="model-group"><th colspan="6" scope="rowgroup">Baseline models</th></tr>
+            <tr><td>HuBERT Base</td><td><a href="https://huggingface.co/facebook/hubert-base-ls960"><code>facebook/hubert-base-ls960</code></a></td><td>LibriSpeech (960 h)</td><td class="num">12</td><td class="num">768</td><td>Baseline</td></tr>
+            <tr><td>WavLM Base</td><td><a href="https://huggingface.co/microsoft/wavlm-base"><code>microsoft/wavlm-base</code></a></td><td>LibriSpeech (960 h)</td><td class="num">12</td><td class="num">768</td><td>Baseline</td></tr>
+            <tr><td>WavLM Base Plus</td><td><a href="https://huggingface.co/microsoft/wavlm-base-plus"><code>microsoft/wavlm-base-plus</code></a></td><td>Libri-Light, GigaSpeech, VoxPopuli<br>(94k h total)</td><td class="num">12</td><td class="num">768</td><td>Baseline</td></tr>
+            <tr><td>WavLM Large</td><td><a href="https://huggingface.co/microsoft/wavlm-large"><code>microsoft/wavlm-large</code></a></td><td>Libri-Light, GigaSpeech, VoxPopuli<br>(94k h total)</td><td class="num">24</td><td class="num">1024</td><td>Baseline</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= SHOWCASE ================= -->
 <section class="block" id="showcase">
@@ -698,81 +749,6 @@ footer .sp{margin-left:auto}
           <div class="sc-tabs" id="sc-tabs"></div>
           <div class="sc-detail" id="sc-detail"></div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= QUICKSTART ================= -->
-<section class="block" id="quickstart">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Quickstart</span>
-      <h2>Two lines to load. One call to run.</h2>
-      <p>Extract the 12 Conformer layer representations of any mixture, or run a downstream task.</p>
-    </div>
-    <div class="qs-grid">
-      <div class="code-card">
-        <div class="code-top" role="tablist" aria-label="Quickstart examples">
-          <button class="tab" role="tab" aria-selected="true" data-tab="features">Extract features</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="task">Run a task</button>
-          <button class="copy" data-copy-from="qs-code" aria-label="Copy code">Copy</button>
-        </div>
-        <pre class="code" id="qs-code"></pre>
-      </div>
-      <aside class="card qs-side" id="qs-side"></aside>
-    </div>
-  </div>
-</section>
-
-<!-- ================= DEMO ================= -->
-<section class="block" id="demo">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Interactive demo</span>
-      <h2>Hear what each upstream can do</h2>
-      <p>Pick a downstream task. Then choose an input and a frozen upstream SSL model.</p>
-    </div>
-
-    <div class="card demo">
-      <div class="task-pick" id="task-pick"></div>
-      <div class="flow" id="flow">
-        <div class="blk" id="blk-mix"></div>
-        <div class="arr a1" aria-hidden="true"><span class="al">mixture</span><div class="ln"><i></i><b></b></div></div>
-        <div class="blk" id="blk-enr"></div>
-        <div class="arr a3 red" aria-hidden="true"><span class="al">enroll&shy;ment</span><div class="ln"><i></i><b></b></div></div>
-        <div class="blk" id="blk-up"></div>
-        <div class="arr a2" aria-hidden="true"><span class="al">features<br>50&nbsp;Hz</span><div class="ln"><i></i><b></b></div></div>
-        <div class="blk" id="blk-down"></div>
-        <div class="arr a4 v" aria-hidden="true"><span class="al">prediction</span><div class="ln"><i></i><b></b></div></div>
-        <div class="blk" id="blk-out" aria-live="polite"></div>
-      </div>
-      <div id="repro"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= MODELS ================= -->
-<section class="block" id="models">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Checkpoints</span>
-      <h2>Available models</h2>
-      <p>Pass any of these names to <code>SepRQEncoder</code>. Only the requested model is downloaded, and every model returns its <b>per-layer features</b>.</p>
-    </div>
-    <div class="card tcard" style="padding-top:8px">
-      <div class="tscroll">
-        <table class="models">
-          <thead><tr><th>Name</th><th class="num">Layers</th><th class="num">Dim</th><th>Notes</th></tr></thead>
-          <tbody>
-            <tr class="ours"><td><code>SepRQ</code> ⭐</td><td class="num">12</td><td class="num">576</td><td>Ours. <code>streams=2</code> (default) or <code>streams=3</code></td></tr>
-            <tr><td><code>BestRQ_50Hz</code></td><td class="num">12</td><td class="num">576</td><td>BEST-RQ trained at 50 Hz, released with SepRQ</td></tr>
-            <tr><td><code>HuBERT_BASE</code></td><td class="num">12</td><td class="num">768</td><td>Baseline</td></tr>
-            <tr><td><code>WavLM_BASE</code></td><td class="num">12</td><td class="num">768</td><td>Baseline</td></tr>
-            <tr><td><code>WavLM_BASE_PLUS</code></td><td class="num">12</td><td class="num">768</td><td>Baseline</td></tr>
-            <tr><td><code>WavLM_LARGE</code></td><td class="num">24</td><td class="num">1024</td><td>Baseline</td></tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </div>
@@ -815,7 +791,7 @@ footer .sp{margin-left:auto}
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Results</span>
-      <h2>SUPERB &amp; TS-SUPERB SOTA on multi-speaker benchmarks</h2>
+      <h2>SUPERB &amp; TS-SUPERB results on multi-speaker benchmarks</h2>
       <p>Frozen upstreams with SUPERB / TS-SUPERB downstream heads. SepRQ is pre-trained on LibriSpeech 960 h mixtures only.</p>
     </div>
 
@@ -871,7 +847,7 @@ footer .sp{margin-left:auto}
           <div class="tscroll">
             <table>
               <thead>
-                <tr class="grp"><th></th><th colspan="2">DIHARD 3</th><th>2mix</th><th>3mix</th></tr>
+                <tr class="grp"><th></th><th colspan="2">DIHARD 3</th><th>WSJ0-2MIX</th><th>WSJ0-3MIX</th></tr>
                 <tr><th>Upstream</th><th>FA / MD / SC</th><th>DER ↓</th><th>SDRi ↑</th><th>SDRi ↑</th></tr>
               </thead>
               <tbody>
@@ -885,6 +861,33 @@ footer .sp{margin-left:auto}
             </table>
           </div>
         </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section class="block" id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Interactive demo</span>
+      <h2>Hear what each upstream can do</h2>
+      <p>Pick a downstream task. Then choose an input and a frozen upstream SSL model.</p>
+    </div>
+
+    <div class="card demo">
+      <div class="task-pick" id="task-pick"></div>
+      <div class="flow" id="flow">
+        <div class="blk" id="blk-mix"></div>
+        <div class="arr a1" aria-hidden="true"><span class="al">mixture</span><div class="ln"><i></i><b></b></div></div>
+        <div class="blk" id="blk-enr"></div>
+        <div class="arr a3 red" aria-hidden="true"><span class="al">enroll&shy;ment</span><div class="ln"><i></i><b></b></div></div>
+        <div class="blk" id="blk-up"></div>
+        <div class="arr a2" aria-hidden="true"><span class="al">features<br>50&nbsp;Hz</span><div class="ln"><i></i><b></b></div></div>
+        <div class="blk" id="blk-down"></div>
+        <div class="arr a4 v" aria-hidden="true"><span class="al">prediction</span><div class="ln"><i></i><b></b></div></div>
+        <div class="blk" id="blk-out" aria-live="polite"></div>
+      </div>
+      <div id="repro"></div>
     </div>
   </div>
 </section>
@@ -918,7 +921,7 @@ footer .sp{margin-left:auto}
 
 <section class="block" id="ack" style="padding-top:8px">
   <div class="wrap">
-    <p style="font-size:13px;line-height:1.6;color:var(--ink-3);max-width:860px;margin:0">
+    <p style="font-size:13px;line-height:1.6;color:var(--ink-3);margin:0">
       <b style="color:var(--ink-2)">Acknowledgments.</b> This work was granted access to the HPC resources of IDRIS under the allocations AD011014044R2, 2024-AD011015163 and AD011016519 made by GENCI, and supported by the Agence de l'Innovation Défense under the grant number 2022&nbsp;65&nbsp;0079. It also benefited from the support of the French National Research Agency through the ANR-20-CE23-0012-01 (MIM) grant.
     </p>
   </div>
@@ -1081,7 +1084,7 @@ const EX_FOLDER = {
   "separation-wsj0-2mix": "WSJ2",
   "separation-wsj0-3mix": "WSJ3",
 };
-const state = { idx: 0, up: "seprq", task: "wsj3", cmp: "wavlm", qsTab: "features", qsUp: "seprq_k2", qsDown: "separation", qsWsj: 2, ov: 0, lm: 0 };  // comparison on by default (can be switched off)
+const state = { idx: 0, up: "seprq", task: "sd", cmp: "wavlm", qsTab: "features", qsUp: "seprq_k2", qsDown: "separation", qsWsj: 2, ov: 0, lm: 0 };  // comparison on by default (can be switched off)
 const defaultCmp = (up) => (up.startsWith("seprq") ? "wavlm" : "seprq");
 /* Sparse tasks (SparseLibriMix) carry an overlap dimension; assets live in an ov<NN> subfolder. */
 const ovSuffix = (task) => (task.overlaps ? "/ov" + String(state.ov).padStart(2, "0") : "");
@@ -1115,13 +1118,13 @@ document.addEventListener("click", (e) => {
 
 /* ---------- quickstart ---------- */
 const QS_UPS = [
-  { id: "seprq_k2", code: "SepRQ",            name: "SepRQ",      tag: "2 spk", streams: 2, ours: true },
-  { id: "seprq_k3", code: "SepRQ",            name: "SepRQ",      tag: "3 spk", streams: 3, ours: true },
-  { id: "bestrq",    code: "BestRQ_50Hz",     name: "BestRQ" },
-  { id: "hubert",    code: "HuBERT_BASE",     name: "HuBERT" },
-  { id: "wavlm",     code: "WavLM_BASE",      name: "WavLM Base" },
-  { id: "wavlmplus", code: "WavLM_BASE_PLUS", name: "WavLM Base+" },
-  { id: "wavlmlarge", code: "WavLM_LARGE",    name: "WavLM Large" },
+  { id: "seprq_k2", code: "SepRQ",            name: "SepRQ",      tag: "2 spk", streams: 2, ours: true, modelId: "SepRQ/seprq-2spk", numStates: 13, hiddenSize: 576 },
+  { id: "seprq_k3", code: "SepRQ",            name: "SepRQ",      tag: "3 spk", streams: 3, ours: true, modelId: "SepRQ/seprq-3spk", numStates: 13, hiddenSize: 576 },
+  { id: "bestrq",    code: "BestRQ_50Hz",     name: "BestRQ", modelId: "SepRQ/bestrq-50hz", numStates: 13, hiddenSize: 576 },
+  { id: "hubert",    code: "HuBERT_BASE",     name: "HuBERT", modelId: "facebook/hubert-base-ls960", numStates: 13, hiddenSize: 768 },
+  { id: "wavlm",     code: "WavLM_BASE",      name: "WavLM Base", modelId: "microsoft/wavlm-base", numStates: 13, hiddenSize: 768 },
+  { id: "wavlmplus", code: "WavLM_BASE_PLUS", name: "WavLM Base+", modelId: "microsoft/wavlm-base-plus", numStates: 13, hiddenSize: 768 },
+  { id: "wavlmlarge", code: "WavLM_LARGE",    name: "WavLM Large", modelId: "microsoft/wavlm-large", numStates: 25, hiddenSize: 1024 },
 ];
 const QS_DOWNS = [
   { id: "separation",                 label: "Separation",                 short: "SS",     group: "SUPERB",         enroll: false, var: "sources",     shape: "[num_speakers, num_samples]", save: "wav" },
@@ -1146,20 +1149,22 @@ const qsUp = () => QS_UPS.find(u => u.id === state.qsUp) || QS_UPS[0];
 const qsDown = () => QS_DOWNS.find(d => d.id === state.qsDown) || QS_DOWNS[0];
 
 const snipFeatures = (u) => {
-  const encArgs = [`"${u.code}"`];
-  if (u.streams) encArgs.push(`streams=${u.streams}`);
-  return `from seprq import SepRQEncoder
+  const isCustom = u.modelId.startsWith("SepRQ/");
+  return `from transformers import AutoFeatureExtractor, AutoModel
 
-wav = "hf.co/SepRQ/SepRQ/blob/main/ex/mix.wav"
-# wav = torchaudio.load("path/to/audio.wav")
+extractor = AutoFeatureExtractor.from_pretrained("${u.modelId}")
+model = AutoModel.from_pretrained("${u.modelId}"${isCustom ? ", trust_remote_code=True" : ""})
 
-# "${u.code}"; see "Available models" for every name
-encoder = SepRQEncoder(${encArgs.join(", ")})
+# ❄️ Frozen feature extraction
+model.requires_grad_(False).eval()  # or True for 🔥 fine-tuning
 
-# ❄️ frozen feature extraction
-encoder.requires_grad_(False).eval()  # or True for 🔥 fine-tuning
+waveform = ...  # One-dimensional mono float waveform at 16 kHz
+inputs = extractor(waveform, sampling_rate=16_000, return_tensors="pt")
 
-features = encoder(wav)`;
+outputs = model(**inputs, output_hidden_states=True)
+
+last_hidden_state = outputs.last_hidden_state
+hidden_states = list(outputs.hidden_states)  # List of ${u.numStates} tensors, each (1, num_frames, ${u.hiddenSize})`;
 };
 
 function outputNote(taskId, speakers) {
@@ -1226,27 +1231,32 @@ const qsDownsHTML = () => [...new Set(QS_DOWNS.map(d => d.group))].map(g =>
 ).join("");
 const pickUp = (ups) => `<div class="qs-pick"><div class="qs-pick-lab">Select the upstream</div><div class="qs-ups">${qsUpsHTML(ups)}</div></div>`;
 
-function sideFeatures() {
-  return `${pickUp()}
+function featureExtras() {
+  return `<div class="card qs-side qs-package">
     <ul>
-      <li>Accepts a <b>waveform tensor</b>: <code>[num_samples]</code>, <code>[batch, num_samples]</code> or <code>[batch, channel, num_samples]</code>, or a <code>file_path</code>. Audio is downmixed to mono and resampled to 16 kHz.</li>
-      <li>Returns the <b>per-layer features</b> (12 Conformer layers for SepRQ), usable frozen ❄️ or fine-tuned 🔥.</li>
-      <li>SepRQ comes in 2- and 3-speaker variants: pick one with <code>streams</code> (default <code>2</code>).</li>
-    </ul>`;
+      <li>Pass mono float samples at 16 kHz to the feature extractor.</li>
+      <li>Use <code>padding=True</code> for uneven batches and forward the extractor output with <code>model(**inputs)</code>.</li>
+    </ul>
+    <p>You can also load the encoder from the <code>seprq</code> package (<code>pip install seprq</code>).</p>
+  </div>`;
 }
-function sideTask() {
-  return `<div class="qs-pick"><div class="qs-pick-lab">Select the upstream</div><div class="qs-ups">${qsUpsHTML(QS_TASK_UPS)}</div></div>
+function taskSelectors() {
+  return `${pickUp(QS_TASK_UPS)}
     <div class="qs-pick"><div class="qs-pick-lab">Select the downstream</div><div class="qs-downs">${qsDownsHTML()}</div></div>
+    <div class="qs-pick"><div class="qs-pick-lab">Install SepRQ</div><code>pip install seprq</code></div>
     <ul>
       <li>Run the selected pipeline on the example or <b>your own audio</b>.</li>
       <li>Target-speaker tasks <b>require</b> an <code>enrollment</code> utterance.</li>
     </ul>`;
 }
 function renderQS() {
-  if (state.qsTab === "task") syncQsDown();
+  const isTask = state.qsTab === "task";
+  if (isTask) syncQsDown();
   document.querySelectorAll('.qs-grid .tab').forEach(t => t.setAttribute("aria-selected", t.dataset.tab === state.qsTab));
-  $("#qs-code").innerHTML = hl(state.qsTab === "features" ? snipFeatures(qsUp()) : snipTask(qsUp(), qsDown()));
-  $("#qs-side").innerHTML = state.qsTab === "features" ? sideFeatures() : sideTask();
+  $("#qs-upstream").innerHTML = isTask ? taskSelectors() : pickUp();
+  $("#qs-code").innerHTML = hl(isTask ? snipTask(qsUp(), qsDown()) : snipFeatures(qsUp()));
+  $("#qs-extra").hidden = isTask;
+  $("#qs-extra").innerHTML = isTask ? "" : featureExtras();
 }
 document.querySelectorAll('.qs-grid .tab').forEach(t => t.addEventListener("click", () => {
   state.qsTab = t.dataset.tab;

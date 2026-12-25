@@ -282,7 +282,10 @@ class SepRQPipeline(nn.Module):
         # ./output/extracted_audio.wav
     """
 
-    def __init__(self, task, upstream="SepRQ", streams=2, repo_id=None, device=None):
+    def __init__(
+        self, task, upstream="SepRQ", streams=2, repo_id=None, device=None, *,
+        downstream_repo_id=None,
+    ):
         super().__init__()
         from seprq import REPO_ID, SepRQEncoder
 
@@ -312,7 +315,13 @@ class SepRQPipeline(nn.Module):
 
         from huggingface_hub import hf_hub_download
 
-        path = hf_hub_download(self.repo_id, _head_path(task, upstream, streams))
+        head_path = _head_path(task, upstream, streams)
+        downstream = downstream_repo_id or self.repo_id
+        local_dir = Path(downstream)
+        if local_dir.is_dir():
+            path = local_dir / head_path
+        else:
+            path = hf_hub_download(downstream, head_path)
         blob = torch.load(path, map_location="cpu", weights_only=False)
         self.n_states = int(blob["featurizer"].numel())
         self.register_buffer("layer_weights", blob["featurizer"].float())

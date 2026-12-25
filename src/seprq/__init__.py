@@ -9,6 +9,7 @@ pipelines (torch hub) -- nothing extra to host.
     layers = encoder("audio.wav")           # list of the 12 Transformer-layer outputs
 """
 import os
+from pathlib import Path
 
 import torch
 from hyperpyyaml import load_hyperpyyaml
@@ -75,8 +76,14 @@ class SepRQEncoder(torch.nn.Module):
         else:
             subdir, norm_spec = MODELS[model]  # BestRQ_50Hz (streams is ignored)
         # Download ONLY the files needed for this model.
-        yaml_path = hf_hub_download(repo_id, "seprq_inference.yaml")
-        model_ckpt = hf_hub_download(repo_id, f"{subdir}/model.ckpt")
+        def artifact(filename):
+            root = Path(repo_id)
+            if root.is_dir():
+                return root / filename
+            return hf_hub_download(repo_id, filename)
+
+        yaml_path = artifact("seprq_inference.yaml")
+        model_ckpt = artifact(f"{subdir}/model.ckpt")
 
         with open(yaml_path) as f:
             hp = load_hyperpyyaml(f)
@@ -99,7 +106,7 @@ class SepRQEncoder(torch.nn.Module):
         else:
             self.norm_mode = "global"
             norm = torch.load(
-                hf_hub_download(repo_id, f"{subdir}/{norm_spec}"), map_location="cpu"
+                artifact(f"{subdir}/{norm_spec}"), map_location="cpu"
             )
             # kept as buffers so they follow .to()/.cuda() and are saved in state_dict.
             self.register_buffer("running_mean", norm["running_mean"].float())
